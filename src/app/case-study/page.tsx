@@ -3,7 +3,10 @@ import { SiteShell } from "@/components/home/site-shell";
 import { MoodBlob } from "@/components/mood-blob";
 import { Card } from "@/components/ui/card";
 
-export const metadata = { title: "Steady: design case study" };
+export const metadata = {
+  title: "Design case study",
+  description: "How Steady was designed: research, principles, key decisions, the visual system and what is next.",
+};
 
 const principles = [
   ["Low friction first", "A daily check-in should take under a minute, or people stop doing it."],

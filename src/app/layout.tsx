@@ -8,15 +8,26 @@ const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
 
+const title = "Steady: CBT companion (portfolio demo)";
+const description =
+  "Practice what you learn in therapy. A client app for check-ins and CBT exercises, and a clinician dashboard for session prep. A product design case study with synthetic data.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
-  title: "Steady — CBT companion (portfolio demo)",
-  description:
-    "A product design case study: a patient-facing CBT exercise app with a clinician dashboard. Synthetic data only.",
+  title: { default: title, template: "%s · Steady" },
+  description,
+  applicationName: "Steady",
+  icons: { icon: "/icon.svg" },
+  openGraph: { type: "website", siteName: "Steady", title, description },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#f8f6f0" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eeeee6" },
+    { media: "(prefers-color-scheme: dark)", color: "#16191f" },
+  ],
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
