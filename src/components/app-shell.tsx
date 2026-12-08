@@ -105,9 +105,9 @@ function Footer({ config, onNavigate }: { config: ShellConfig; onNavigate?: () =
 
 function Brand({ config, onDark }: { config: ShellConfig; onDark?: boolean }) {
   return (
-    <Link href={config.home} className="block leading-none">
+    <Link href={config.home} className="block leading-none [text-shadow:0_1px_6px_rgb(0_0_0/0.25)]">
       <Wordmark className="text-2xl" />
-      <span className={cn("mt-1 block pl-[1.5rem] text-xs font-medium uppercase tracking-widest", onDark ? "text-white/75" : "text-muted-foreground")}>{config.role}</span>
+      <span className={cn("mt-1 block pl-[1.5rem] text-xs font-medium uppercase tracking-widest", onDark ? "text-white/90" : "text-muted-foreground")}>{config.role}</span>
     </Link>
   );
 }
@@ -147,7 +147,7 @@ function MobileMenu({ config, onDark }: { config: ShellConfig; onDark?: boolean 
         aria-hidden={!open}
         inert={!open}
         className={cn(
-          "fixed inset-x-0 bottom-0 top-16 z-30 overflow-y-auto bg-background px-4 text-foreground pb-10 pt-6 transition-[opacity,transform,visibility] duration-300 ease-out md:hidden",
+          "fixed inset-x-0 bottom-0 top-20 z-30 overflow-y-auto bg-background px-4 text-foreground pb-10 pt-6 transition-[opacity,transform,visibility] duration-300 ease-out md:hidden",
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
         )}
       >
@@ -172,7 +172,9 @@ export function AppShell({ config, children }: { config: ShellConfig; children: 
   return (
     <>
       {/* Phone top bar */}
-      <header className="texture sticky top-0 z-30 flex h-16 items-center justify-between gap-3 px-4 text-white shadow-[0_1px_0_rgb(0_0_0/0.08)] md:hidden">
+      <header className="texture sticky top-0 z-30 flex h-20 items-center justify-between gap-3 px-5 text-white shadow-[0_1px_0_rgb(0_0_0/0.08)] md:hidden">
+        {/* Extra shade so the logo and labels read clearly over the texture */}
+        <span aria-hidden className="pointer-events-none absolute inset-0 -z-[1] bg-[#16301f]/45" />
         <Brand config={config} onDark />
         <div className="flex items-center gap-2">
           {config.mobileExtra}
@@ -186,6 +188,7 @@ export function AppShell({ config, children }: { config: ShellConfig; children: 
         <aside className="hidden w-72 shrink-0 overflow-clip overscroll-none p-4 pr-0 md:block">
           <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-sm">
             <div className="texture flex items-start justify-between gap-3 px-5 py-5 text-white">
+              <span aria-hidden className="pointer-events-none absolute inset-0 -z-[1] bg-[#16301f]/45" />
               <Brand config={config} onDark />
               <ThemeToggle onDark />
             </div>
@@ -198,8 +201,8 @@ export function AppShell({ config, children }: { config: ShellConfig; children: 
           </div>
         </aside>
 
-        <main id="main" key={pathname} className="rise scroll-area min-w-0 flex-1 px-4 pb-28 pt-6 md:h-full md:min-h-0 md:overflow-y-auto md:overscroll-contain md:px-8 md:pb-16 md:pt-10">
-          <div className="mx-auto w-full max-w-5xl">{children}</div>
+        <main id="main" key={pathname} tabIndex={0} className="rise scroll-area focus-visible:outline-none min-w-0 flex-1 px-4 pb-28 pt-6 md:h-full md:min-h-0 md:overflow-y-auto md:overscroll-contain md:px-10 md:pb-16 md:pt-10 xl:px-14">
+          <div className="w-full max-w-[1440px]">{children}</div>
         </main>
       </div>
 

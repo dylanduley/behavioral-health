@@ -133,7 +133,7 @@ export default function AssignmentsPage() {
 
       <section aria-labelledby="all">
         <h2 id="all" className={sectionLabel}>All assignments</h2>
-        <Card className="mt-3 overflow-x-auto p-0">
+        <Card className="mt-3 overflow-x-auto p-0" tabIndex={0} role="region" aria-label="All assignments table">
           <table className="w-full text-left">
             <thead className="border-b border-border text-sm text-muted-foreground">
               <tr>

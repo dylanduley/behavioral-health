@@ -69,7 +69,7 @@ export function MobileMenu({ items }: { items: Item[] }) {
                     className={cn("flex items-center justify-between py-5 font-display text-3xl", current ? "text-white" : "text-white/85 hover:text-white")}
                   >
                     {label}
-                    {current ? <span className="text-sm font-sans font-medium text-white/70">You are here</span> : <ArrowRight aria-hidden size={22} className="text-white/60" />}
+                    {current ? <span className="text-sm font-sans font-medium text-white/90">You are here</span> : <ArrowRight aria-hidden size={22} className="text-white/60" />}
                   </Link>
                 </li>
               ))}

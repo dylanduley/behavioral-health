@@ -74,7 +74,7 @@ export function EmptyState({
 }: { art: EmptyArt; title: string; children?: React.ReactNode; className?: string }) {
   return (
     <div className={cn("flex flex-col items-center rounded-card border border-dashed border-border px-6 py-8 text-center", className)}>
-      <svg viewBox="0 0 120 90" width="132" height="99" aria-hidden className="float" focusable="false">
+      <svg viewBox="0 0 120 90" width="132" height="99" aria-hidden focusable="false">
         <Art kind={art} />
       </svg>
       <p className="mt-3 font-semibold">{title}</p>

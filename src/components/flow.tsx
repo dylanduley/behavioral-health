@@ -49,7 +49,7 @@ export function FlowFrame({
         <span className="shrink-0 text-sm tabular-nums text-muted-foreground" aria-hidden>{step + 1} of {total}</span>
       </div>
       {fill ? (
-        <div key={step} className="rise scroll-area -mr-3 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-8 pr-3 pt-8">{children}</div>
+        <div key={step} tabIndex={0} role="region" aria-label="Step content" className="rise scroll-area -mr-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset min-h-0 flex-1 overflow-y-auto overscroll-contain pb-8 pr-3 pt-8">{children}</div>
       ) : (
         <div key={step} className="rise flex-1 pt-10">{children}</div>
       )}

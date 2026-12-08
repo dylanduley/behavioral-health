@@ -90,7 +90,7 @@ export default function Home() {
             {roles.map(({ href, title, blurb, Icon, tone, action, points, note, Preview }) => (
               <li key={href}>
                 <div className="flex h-full flex-col gap-6 rounded-3xl bg-surface p-5 text-foreground shadow-lg shadow-black/10 sm:p-6">
-                  <Preview />
+                  <div aria-hidden><Preview /></div>
                   <div className="flex flex-1 flex-col px-1">
                     <div className="flex items-center gap-3">
                       <IconTile icon={Icon} tone={tone} />

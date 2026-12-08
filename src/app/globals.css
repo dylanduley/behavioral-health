@@ -103,20 +103,11 @@ body {
 @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pop { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes sheen { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 .rise { animation: rise 240ms ease-out both; }
 .pop { animation: pop 200ms ease-out both; }
-.float { animation: none; }
-.stagger > * { animation: rise 240ms ease-out both; }
-.stagger > *:nth-child(2) { animation-delay: 50ms; }
-.stagger > *:nth-child(3) { animation-delay: 100ms; }
-.stagger > *:nth-child(4) { animation-delay: 150ms; }
-.stagger > *:nth-child(5) { animation-delay: 200ms; }
-.stagger > *:nth-child(n+6) { animation-delay: 250ms; }
 
 @media (prefers-reduced-motion: reduce) {
-  .float { animation: none; }
-  *, *::before, *::after {
+    *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

@@ -67,7 +67,7 @@ export default function SettingsPage() {
 
         <Section id="preview" title="With these settings" description="Updates as you change a number.">
           <Card className="lg:sticky lg:top-6">
-            <dl role="status" aria-live="polite" className="divide-y divide-border">
+            <div role="status" aria-live="polite"><dl className="divide-y divide-border">
               {[
                 ["Scores worsening", worsening],
                 ["Improving or responding", improving],
@@ -78,7 +78,7 @@ export default function SettingsPage() {
                   <dd className="text-2xl font-semibold tabular-nums">{v}<span className="ml-1 text-sm font-normal text-muted-foreground">of {live.length}</span></dd>
                 </div>
               ))}
-            </dl>
+            </dl></div>
             <p className="mt-4 border-t border-border pt-4 text-sm text-muted-foreground">Defaults follow common conventions and are demo values. A real product would have them clinically reviewed.</p>
           </Card>
         </Section>

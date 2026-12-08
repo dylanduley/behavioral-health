@@ -101,22 +101,22 @@ export function Caseload({ upcoming }: { upcoming?: React.ReactNode }) {
 
       <section aria-labelledby="highlights">
         <h2 id="highlights" className="sr-only">Highlights</h2>
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-border bg-border lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-border bg-border lg:grid-cols-4">
           {[
             { label: "Active clients", value: counts.all, Icon: Users, tone: "teal" as const },
             { label: "Need attention", value: counts.attention, Icon: AlertTriangle, tone: "rose" as const },
             { label: "Scores worsening", value: counts.worsening, Icon: ArrowUpRight, tone: "amber" as const },
             { label: "Improving", value: counts.improving, Icon: ArrowDownRight, tone: "green" as const },
           ].map(({ label, value, Icon, tone }) => (
-            <div key={label} className="flex items-center gap-4 bg-surface p-5">
+            <li key={label} className="flex items-center gap-4 bg-surface p-5">
               <IconTile icon={Icon} tone={tone} />
               <div>
-                <dd className="order-2 text-3xl font-semibold leading-none">{value}</dd>
-                <dt className="mt-1.5 text-sm text-muted-foreground">{label}</dt>
+                <p className="text-3xl font-semibold leading-none">{value}</p>
+                <p className="mt-1.5 text-sm text-muted-foreground">{label}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </dl>
+        </ul>
       </section>
 
       {upcoming}
@@ -156,7 +156,7 @@ export function Caseload({ upcoming }: { upcoming?: React.ReactNode }) {
         <div role="group" aria-label="Filter clients" className="mt-3 flex flex-wrap gap-2">
           {filters.map((f) => (
             <Chip key={f.id} selected={filter === f.id} onClick={() => setFilter(f.id)}>
-              {f.label} <span className="ml-1 opacity-70">{counts[f.id]}</span>
+              {f.label} <span className="ml-1 font-normal">{counts[f.id]}</span>
             </Chip>
           ))}
         </div>
@@ -179,7 +179,7 @@ export function Caseload({ upcoming }: { upcoming?: React.ReactNode }) {
           ))}
         </ul>
 
-        <Card className="mt-4 hidden overflow-x-auto p-0 md:block">
+        <Card className="mt-4 hidden overflow-x-auto p-0 md:block" tabIndex={0} role="region" aria-label="Client table">
           <table className="w-full min-w-[44rem] text-left">
             <thead className="border-b border-border bg-muted/40 text-sm text-muted-foreground">
               <tr>

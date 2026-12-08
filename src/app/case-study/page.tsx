@@ -153,7 +153,7 @@ export default function CaseStudy() {
                 </li>
               ))}
             </ul>
-            <div className="flex flex-wrap items-end justify-between gap-2" aria-label="The check-in shape from very unpleasant to very pleasant">
+            <div role="img" className="flex flex-wrap items-end justify-between gap-2" aria-label="The check-in shape from very unpleasant to very pleasant, seven steps">
               {[1, 2, 3, 4, 5, 6, 7].map((m) => <MoodBlob key={m} mood={m} size={72} />)}
             </div>
             <p className="text-sm text-muted-foreground">Type: Fraunces for headings, Public Sans for interface text. Layouts are built from a shared page header, section and Apple Health style grouped list, and every multi-step task uses the same step frame. Rounded surfaces, large touch targets, and color is never the only signal. See the <Link href="/design-system" className="font-medium text-primary hover:underline">design system</Link>.</p>

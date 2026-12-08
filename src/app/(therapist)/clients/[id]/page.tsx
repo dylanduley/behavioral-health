@@ -45,7 +45,7 @@ export default async function ClientDetail({ params }: { params: Promise<{ id: s
           </div>
         </div>
       </header>
-      <nav aria-label="On this page" className="sticky top-16 z-10 -mx-4 flex gap-1 overflow-x-auto border-b border-border bg-background/90 px-4 py-2 backdrop-blur md:top-0 md:mx-0 md:px-0">
+      <nav aria-label="On this page" className="sticky top-20 z-10 -mx-4 flex gap-1 overflow-x-auto border-b border-border bg-background/90 px-4 py-2 backdrop-blur md:top-0 md:mx-0 md:px-0">
         {jump.map(([href, label]) => (
           <a key={href} href={href} className="whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground">{label}</a>
         ))}
