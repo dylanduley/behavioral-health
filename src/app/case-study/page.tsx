@@ -1,201 +1,265 @@
 import Link from "next/link";
+import { ArrowRight, ClipboardList, HeartHandshake, MessageSquareText, ShieldCheck, Smile, Users } from "lucide-react";
 import { SiteShell } from "@/components/home/site-shell";
+import { DashboardFrame } from "@/components/home/dashboard-frame";
+import { SharingDemo } from "@/components/home/sharing-demo";
 import { MoodBlob } from "@/components/mood-blob";
 import { Card } from "@/components/ui/card";
+import { IconTile } from "@/components/ui/list";
+import { buttonVariants } from "@/components/ui/button";
 
 export const metadata = {
   title: "Design case study",
-  description: "How Steady was designed: research, principles, key decisions, the visual system and what is next.",
+  description: "How I designed Steady, a concept app that helps therapy clients practice between sessions and helps their therapists prepare.",
 };
 
-const principles = [
-  ["Low friction first", "A daily check-in should take under a minute, or people stop doing it."],
-  ["Privacy is a feature", "Everything starts private. Sharing is granular, visible and reversible."],
-  ["Calm, not clinical", "Warm color, generous space and plain language, without pretending to be a toy."],
-  ["Honest about limits", "It supports therapy; it does not replace it or monitor emergencies."],
-  ["Respect the clinician's time", "Summaries that can be scanned in seconds, with the person in charge of decisions."],
-];
+const h2 = "font-display text-3xl tracking-tight";
+
+const facts = [
+  ["What it is", "A concept app, not a real product"],
+  ["My role", "Product design and front-end build, solo"],
+  ["Platforms", "Phone and desktop web"],
+  ["Data", "Made-up sample clients"],
+] as const;
+
+const steps = [
+  { icon: Smile, tone: "green", title: "The client checks in", body: "A quick mood check-in, a journal, and short exercises their therapist suggested." },
+  { icon: ShieldCheck, tone: "teal", title: "They choose what to share", body: "Everything starts private. Sharing is switched on one kind of entry at a time." },
+  { icon: Users, tone: "sky", title: "The therapist sees who needs attention", body: "A list of clients sorted by who may be struggling, with plain labels." },
+  { icon: MessageSquareText, tone: "amber", title: "Both arrive ready to talk", body: "The client's own list of topics shows up in the therapist's session prep." },
+] as const;
 
 const decisions = [
   {
-    title: "A check-in that feels like looking at yourself, not filling a form",
-    problem: "Rating scales feel like homework, and low-energy days are exactly when people stop logging.",
-    decision: "A single slider from very unpleasant to very pleasant, with a shape and color that respond as you move. Then optional feeling words, grouped by feel, and context tags.",
-    why: "Naming a feeling is useful in CBT, but only as an option. The slider alone is a complete check-in.",
+    title: "A check-in that takes under a minute",
+    did: "One slider from very unpleasant to very pleasant. A shape changes color as you move it. Feeling words and tags come after, and they're optional.",
+    why: "On a bad day, a long form is the first thing people skip. The slider on its own counts as a complete check-in.",
+    href: "/today",
   },
   {
-    title: "Forgiving streaks",
-    problem: "Streak counters reset to zero after a missed day, which can add shame when someone is already struggling.",
-    decision: "The home card leads with “3 of 7 days this week” and a line saying a missed day is okay. A running streak appears only as secondary text.",
-    why: "It keeps the encouragement of consistency without punishing the days that matter most.",
+    title: "Sharing is off until the client turns it on",
+    did: "Separate switches for mood, thought records, questionnaires and journal entries, plus a switch on each journal entry. If something isn't shared, the therapist sees a note saying so instead of an empty chart.",
+    why: "People write less honestly when they aren't sure who will read it. The note on the therapist side means a missing chart is never a mystery.",
+    href: "/profile#sharing",
   },
   {
-    title: "Sharing you can see and control",
-    problem: "People hold back in a journal if they are unsure who will read it.",
-    decision: "Four sharing switches in Profile and onboarding, plus a switch on every journal entry. On the clinician side, a paused category shows a clear note instead of an empty chart.",
-    why: "The client is never surprised, and the therapist is never left guessing why data is missing.",
+    title: "A caseload sorted by who needs attention",
+    did: "Each client gets a plain label like Improving or Worsening, with the actual score next to it. The list puts the people who may need attention first.",
+    why: "Raw scores make a therapist do the math across weeks. A label is faster to scan, and keeping the number visible leaves the judgment with them.",
+    href: "/dashboard",
+    visual: true,
   },
   {
-    title: "Handling a hard answer on the PHQ-9",
-    problem: "Item 9 asks about thoughts of self-harm. A cold score screen is the wrong response to a vulnerable answer.",
-    decision: "A warm acknowledgment before the score, direct 988 and safety-plan actions, and honest wording about whether the therapist will see it. The therapist sees a clear alert on the caseload and client page. Nothing contacts anyone automatically.",
-    why: "The client gets support right away, and the clinician knows to follow up. A real product would need clinical review of this flow.",
+    title: "Session prep in one place",
+    did: "Before a session, one page shows what changed since last time, anything newly shared, open homework, and the topics the client wants to cover.",
+    why: "Therapists often have a few minutes between appointments. One page beats clicking through five tabs.",
+    href: "/clients/c1/prep",
   },
   {
-    title: "Session prep that respects clinical judgment",
-    problem: "Clinicians have minutes before a session, not time to dig through tabs.",
-    decision: "One page showing what changed since last time, newly shared entries and open work, plus a short list of prompts labeled as prompts, not recommendations.",
-    why: "It speeds up scanning while keeping interpretation with the clinician.",
+    title: "A careful response to a hard answer",
+    did: "One question on the PHQ-9 depression questionnaire asks about thoughts of self-harm. If someone answers yes, they see a caring message, a button to call or text 988, and their safety plan before their score. The therapist gets an alert. Nothing contacts anyone automatically.",
+    why: "A bare score is the wrong reply to that answer. This would need review by licensed clinicians before any real use.",
+    href: "/assessments/phq9",
   },
-  {
-    title: "Naming thinking traps without the jargon",
-    problem: "Cognitive distortion lists read like a textbook, and labeling a thought as “distorted” can feel like being told you are wrong.",
-    decision: "Eleven traps in plain language, optional and skippable, framed as patterns everyone falls into. Picking one adds a matching question to the evidence step, and a history page shows which traps you reach for most.",
-    why: "It teaches the skill at the moment it is useful, and the history turns single exercises into self-knowledge.",
-  },
-  {
-    title: "Outcome labels that support, not replace, judgment",
-    problem: "Raw PHQ-9 and GAD-7 numbers make a clinician do arithmetic across sessions to see whether someone is getting better.",
-    decision: "Status badges (worsening, improving, responding, remission range) with baseline and change shown beside them, a caseload that sorts by priority, and a footnote that thresholds are demo defaults.",
-    why: "It makes the caseload scannable while keeping the numbers visible and the decision with the clinician.",
-  },
-  {
-    title: "One product, two shapes",
-    problem: "Clients mostly use a phone; therapists mostly use a desktop.",
-    decision: "Both apps share one shell: a fixed sidebar on desktop, and a top bar, full-screen menu and bottom tab bar on phones. Only the navigation items differ. The clinician side adds a phone-friendly caseload list and jump links on long client records.",
-    why: "Each person gets a layout that fits how they work, and moving between the two never feels like switching products.",
-  },
-  {
-    title: "Building the week around sessions",
-    problem: "Between-session tools feel disconnected if they never point back to the next appointment.",
-    decision: "Clients get a Sessions page (next session, add to calendar, ask to reschedule, things to discuss) and the clinician dashboard lists this week's sessions with a one-tap route into prep. Therapist notes stay private to the therapist.",
-    why: "Everything the client does between sessions has a clear destination, and prep starts from the calendar, not a search.",
-  },
-  {
-    title: "Crisis help where it is needed",
-    problem: "A permanent crisis button in the navigation becomes noise, and it can feel alarming on an ordinary day.",
-    decision: "988 sits where someone looks in a hard moment: the Feeling overwhelmed list on Today, the safety plan, Profile, the message thread and the PHQ-9 response.",
-    why: "It stays one tap away when it matters without coloring every screen with emergency.",
-  },
+] as const;
+
+const details = [
+  "Streaks show “5 of 7 days” and say that missing a day is okay, instead of resetting to zero.",
+  "Thinking traps like “mind reading” are explained in everyday words, and choosing one is optional.",
+  "Therapists can write their own assignment, and the client decides whether to share their answer.",
+  "Crisis help sits where people look in a hard moment (Today, the safety plan, Profile), not in the main menu.",
+  "Both apps use the same layout, so switching between the client and therapist views feels familiar.",
 ];
 
-const swatches = [
-  ["Background", "var(--background)"],
-  ["Surface", "var(--surface)"],
-  ["Accent", "var(--accent)"],
-  ["Primary", "var(--primary)"],
-  ["Warm", "var(--warm)"],
-  ["Danger", "var(--danger)"],
-];
+const glossary = [
+  ["CBT", "Cognitive behavioral therapy. A common, well-studied type of talk therapy built around practicing skills, often with homework between sessions."],
+  ["PHQ-9 and GAD-7", "Short standard questionnaires for depression and anxiety. Therapists use them to track progress over time."],
+  ["988", "The US Suicide and Crisis Lifeline. Anyone can call or text it."],
+  ["Safety plan", "A short plan, written when someone feels okay, listing what helps and who to contact in a hard moment."],
+] as const;
 
 export default function CaseStudy() {
   return (
     <SiteShell current="case-study">
-      <main className="mx-auto max-w-3xl px-6 py-12">
-
+      <main id="main" className="mx-auto max-w-4xl px-6 py-12 md:py-16">
         <header>
-          <p className="text-sm font-medium text-primary">Case study</p>
-          <h1 className="mt-2 font-display text-5xl leading-tight">Steady: making between-session therapy work feel doable</h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            A patient-facing CBT companion and a clinician dashboard, designed and built as a portfolio project. Everything in the demo uses synthetic data.
+          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">Case study</p>
+          <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight md:text-5xl">Steady: a therapy companion for clients and their therapists</h1>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            Steady helps people practice what they learn in therapy during the week, and helps their therapist see how that week went before the next session. I designed and built
+            both sides: an app for clients and a dashboard for therapists.
           </p>
+          <dl className="mt-8 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {facts.map(([k, v]) => (
+              <div key={k} className="bg-surface px-5 py-4">
+                <dt className="text-sm text-muted-foreground">{k}</dt>
+                <dd className="mt-1 font-medium">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/welcome" className={buttonVariants()}>Try the client app <ArrowRight aria-hidden size={16} /></Link>
+            <Link href="/dashboard" className={buttonVariants({ variant: "outline" })}>Open the therapist view</Link>
+          </div>
         </header>
 
-        <section className="mt-12 space-y-3" aria-labelledby="problem">
-          <h2 id="problem" className="font-display text-3xl">The problem</h2>
-          <p>
-            CBT works best when clients practice between sessions: noticing moods, challenging unhelpful thoughts, scheduling activities. In practice that homework is easy to forget,
-            hard to start on a bad day, and invisible to the therapist until the next appointment.
+        <section className="mt-16" aria-labelledby="problem">
+          <h2 id="problem" className={h2}>The problem</h2>
+          <div className="mt-4 space-y-4 text-lg leading-relaxed">
+            <p>
+              In cognitive behavioral therapy (CBT), a lot of the progress happens between sessions. Clients are asked to track their mood, write down stressful thoughts and try small
+              exercises during the week.
+            </p>
+            <p>Two things get in the way:</p>
+          </div>
+          <div className="mt-5 grid gap-3 md:grid-cols-2">
+            <Card className="flex gap-4">
+              <IconTile icon={Smile} tone="green" />
+              <div>
+                <p className="font-semibold">For clients</p>
+                <p className="mt-1 text-muted-foreground">The homework is easy to forget and hard to start on a bad day. Many tools feel like filling in forms.</p>
+              </div>
+            </Card>
+            <Card className="flex gap-4">
+              <IconTile icon={ClipboardList} tone="sky" />
+              <div>
+                <p className="font-semibold">For therapists</p>
+                <p className="mt-1 text-muted-foreground">They don&apos;t see any of it until the next appointment, so the start of each session goes to catching up.</p>
+              </div>
+            </Card>
+          </div>
+          <p className="mt-5 text-lg leading-relaxed">
+            My goal was to make the practice small and welcoming for clients, and give therapists a quick, honest picture of the week, while the client stays in charge of their own information.
           </p>
-          <p>The goal: make practice small and welcoming for the client, and make the right information easy to see for the therapist, without taking control away from either of them.</p>
         </section>
 
-        <section className="mt-12 space-y-3" aria-labelledby="research">
-          <h2 id="research" className="font-display text-3xl">What I looked at</h2>
-          <p>This was desk research of existing products, not user interviews. I studied how they handle the same moments I was designing for.</p>
-          <ul className="list-disc space-y-2 pl-6">
-            <li><strong>Apple Health.</strong> A summary-first home with pinned favorites, plain-language highlights and trends that comment on direction. Its mood logging moves from a slider to feeling words to context in a short flow, with the visual changing as you move.</li>
-            <li><strong>BetterHelp.</strong> Therapist-assigned worksheets and a journal with prompt suggestions, where sharing with the therapist is optional.</li>
-            <li><strong>CBT and mood apps</strong> such as MindShift, Daylio and How We Feel. Quick one-tap logging, activity and context tags, thought diaries and quick-relief tools.</li>
-          </ul>
-          <p>I borrowed the ideas, not the visuals: the palette, shapes and wording here are my own.</p>
-        </section>
-
-        <section className="mt-12" aria-labelledby="principles">
-          <h2 id="principles" className="font-display text-3xl">Design principles</h2>
-          <ol className="mt-4 space-y-3">
-            {principles.map(([t, d], i) => (
-              <li key={t}><Card className="flex gap-4 p-4"><span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold">{i + 1}</span><p><strong>{t}.</strong> {d}</p></Card></li>
+        <section className="mt-16" aria-labelledby="how">
+          <h2 id="how" className={h2}>How it works</h2>
+          <ol className="mt-6 grid gap-3 sm:grid-cols-2">
+            {steps.map((s, i) => (
+              <li key={s.title}>
+                <Card className="flex h-full gap-4">
+                  <IconTile icon={s.icon} tone={s.tone} />
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">Step {i + 1}</p>
+                    <p className="font-semibold">{s.title}</p>
+                    <p className="mt-1 text-muted-foreground">{s.body}</p>
+                  </div>
+                </Card>
+              </li>
             ))}
           </ol>
+          <p className="mt-8 text-lg leading-relaxed">
+            Sharing is the part that connects the two apps, so here it is working. Flip a switch on the left and watch what the therapist sees on the right.
+          </p>
+          <div className="mt-5"><SharingDemo /></div>
         </section>
 
-        <section className="mt-12" aria-labelledby="decisions">
-          <h2 id="decisions" className="font-display text-3xl">Key decisions</h2>
-          <div className="mt-4 space-y-5">
-            {decisions.map((d) => (
-              <Card key={d.title} className="space-y-2">
-                <h3 className="text-xl font-semibold">{d.title}</h3>
-                <p><span className="font-medium">Problem.</span> {d.problem}</p>
-                <p><span className="font-medium">Decision.</span> {d.decision}</p>
-                <p><span className="font-medium">Why.</span> {d.why}</p>
+        <section className="mt-16" aria-labelledby="research">
+          <h2 id="research" className={h2}>What I looked at first</h2>
+          <p className="mt-4 text-lg leading-relaxed">
+            I didn&apos;t interview users for this project. Instead I studied apps that already handle these moments well, and borrowed ideas rather than visuals:
+          </p>
+          <ul className="mt-4 space-y-3 text-lg leading-relaxed">
+            <li><strong>Apple Health</strong> for a calm summary screen and a mood log that starts with a single slider.</li>
+            <li><strong>BetterHelp</strong> for worksheets a therapist assigns and a journal the client can choose to share.</li>
+            <li><strong>Mood and CBT apps</strong> like Daylio, How We Feel and MindShift for one-tap logging, tags and thought diaries.</li>
+          </ul>
+        </section>
+
+        <section className="mt-16" aria-labelledby="decisions">
+          <h2 id="decisions" className={h2}>Five decisions that shaped it</h2>
+          <div className="mt-6 space-y-4">
+            {decisions.map((d, i) => (
+              <Card key={d.title} className="p-6 md:p-7">
+                <p className="text-sm font-medium text-primary">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-1 text-xl font-semibold">{d.title}</h3>
+                <div className="mt-4 grid gap-4 md:grid-cols-2 md:gap-6">
+                  <div>
+                    <p className="text-sm font-semibold text-muted-foreground">What I did</p>
+                    <p className="mt-1 leading-relaxed">{d.did}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-muted-foreground">Why</p>
+                    <p className="mt-1 leading-relaxed">{d.why}</p>
+                  </div>
+                </div>
+                {"visual" in d && <div className="mt-6"><DashboardFrame /></div>}
+                <Link href={d.href} className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+                  See it in the app <ArrowRight aria-hidden size={15} />
+                </Link>
               </Card>
             ))}
           </div>
+
+          <h3 className="mt-10 text-xl font-semibold">Smaller details</h3>
+          <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed">
+            {details.map((t) => <li key={t}>{t}</li>)}
+          </ul>
         </section>
 
-        <section className="mt-12" aria-labelledby="system">
-          <h2 id="system" className="font-display text-3xl">Visual system</h2>
-          <p className="mt-2">Soft beige, grey and green neutrals with one muted teal. The check-in shape moves along an indigo, teal and amber ramp so mood is never shown with a single alarming color.</p>
-          <Card className="mt-5 space-y-6">
-            <ul className="grid grid-cols-3 gap-3 sm:grid-cols-6">
-              {swatches.map(([name, v]) => (
-                <li key={name}>
-                  <div className="h-14 rounded-2xl border border-border" style={{ background: v }} />
-                  <p className="mt-1 text-xs text-muted-foreground">{name}</p>
-                </li>
-              ))}
-            </ul>
-            <div role="img" className="flex flex-wrap items-end justify-between gap-2" aria-label="The check-in shape from very unpleasant to very pleasant, seven steps">
-              {[1, 2, 3, 4, 5, 6, 7].map((m) => <MoodBlob key={m} mood={m} size={72} />)}
+        <section className="mt-16" aria-labelledby="look">
+          <h2 id="look" className={h2}>How it looks and feels</h2>
+          <p className="mt-4 text-lg leading-relaxed">
+            I wanted it to feel calm and trustworthy, closer to a good clinic waiting room than a fitness app. That meant soft greens and beiges, one serif for headings, plenty of space,
+            and no alarming red for low moods. The check-in shape moves from deep blue to teal to warm amber instead.
+          </p>
+          <Card className="mt-5">
+            <div role="img" aria-label="The check-in shape at each of the seven mood levels, from very unpleasant to very pleasant" className="flex flex-wrap items-end justify-between gap-2">
+              {[1, 2, 3, 4, 5, 6, 7].map((m) => <MoodBlob key={m} mood={m} size={64} />)}
             </div>
-            <p className="text-sm text-muted-foreground">Type: Fraunces for headings, Public Sans for interface text. Layouts are built from a shared page header, section and Apple Health style grouped list, and every multi-step task uses the same step frame. Rounded surfaces, large touch targets, and color is never the only signal. See the <Link href="/design-system" className="font-medium text-primary hover:underline">design system</Link>.</p>
+            <div className="mt-3 flex justify-between text-sm text-muted-foreground">
+              <span>Very unpleasant</span><span>Very pleasant</span>
+            </div>
           </Card>
+          <p className="mt-5 text-lg leading-relaxed">
+            It also has to work for everyone: it supports keyboards and screen readers, three text sizes, a higher-contrast mode, dark mode, and reduced motion. Status is always written
+            out, never shown by color alone. Automated accessibility checks run on every main page. The full set of colors and components is on the{" "}
+            <Link href="/design-system" className="font-medium text-primary hover:underline">design system</Link> page.
+          </p>
         </section>
 
-        <section className="mt-12 space-y-3" aria-labelledby="a11y">
-          <h2 id="a11y" className="font-display text-3xl">Accessibility</h2>
-          <ul className="list-disc space-y-1.5 pl-6">
-            <li>Semantic landmarks, labeled controls and a real progress bar in multi-step flows.</li>
-            <li>Visible focus rings, keyboard operation, and thumb-sized touch targets (primary actions are 44px or taller).</li>
-            <li>Reduced-motion support, including the breathing exercise, which always shows its instruction as text.</li>
-            <li>Light, dark and system themes, three text sizes and a higher-contrast option.</li>
-            <li>Status and trends always include words or icons, never color alone.</li>
-          </ul>
-          <p>The repo includes automated Playwright and axe checks. They are a floor, not a substitute for testing with people who use assistive technology, which is still to do.</p>
-        </section>
-
-        <section className="mt-12 space-y-3" aria-labelledby="limits">
-          <h2 id="limits">
-            <span className="font-display text-3xl">Limits and what is next</span>
-          </h2>
-          <ul className="list-disc space-y-1.5 pl-6">
-            <li>Only English is supported today, and there is no offline mode.</li>
-            <li>This is a demo with synthetic data and no backend. A real product would need a HIPAA-eligible host with a signed BAA, real authentication and audit logging.</li>
-            <li>Clinical content, especially the self-harm response, would need review by licensed clinicians.</li>
-            <li>No usability testing has been done yet. A full plan is written in docs/usability-test-plan.md: five clients and three therapists, with tasks for check-in, sharing and session prep.</li>
+        <section className="mt-16" aria-labelledby="next">
+          <h2 id="next" className={h2}>What I&apos;d do next</h2>
+          <ul className="mt-4 space-y-3 text-lg leading-relaxed">
+            <li><strong>Test it with real people.</strong> I haven&apos;t done usability testing yet. I&apos;ve written a plan for five clients and three therapists, covering check-ins, sharing and session prep.</li>
+            <li><strong>Get clinical review.</strong> Licensed clinicians would need to check the wording, especially the self-harm response.</li>
+            <li><strong>Make it real.</strong> Today everything lives in your browser. A real version needs secure accounts and a server that meets US health privacy law (HIPAA).</li>
           </ul>
         </section>
 
-        <section className="mt-12 space-y-3" aria-labelledby="stack">
-          <h2 id="stack" className="font-display text-3xl">Built with</h2>
-          <p>Next.js (App Router), TypeScript, Tailwind CSS, hand-built SVG charts, browser storage for the demo, Vitest and Playwright for tests, deployed on Vercel.</p>
+        <section className="mt-16" aria-labelledby="glossary">
+          <h2 id="glossary" className={h2}>A few terms</h2>
+          <dl className="mt-5 divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
+            {glossary.map(([k, v]) => (
+              <div key={k} className="grid gap-1 px-5 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                <dt className="font-semibold">{k}</dt>
+                <dd className="text-muted-foreground">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        <div className="mt-14 flex flex-wrap gap-3">
-          <Link href="/welcome" className="inline-flex h-12 items-center rounded-full bg-primary px-6 font-medium text-primary-foreground">Try the client app</Link>
-          <Link href="/dashboard" className="inline-flex h-12 items-center rounded-full border border-border bg-surface px-6 font-medium">Open the therapist view</Link>
-        </div>
+        <section className="mt-16" aria-labelledby="stack">
+          <h2 id="stack" className={h2}>Built with</h2>
+          <p className="mt-4 text-lg leading-relaxed">
+            Next.js, TypeScript and Tailwind CSS, with hand-drawn SVG charts. Data is saved in the browser for the demo. Tests use Vitest and Playwright, and the site is hosted on Vercel.
+          </p>
+        </section>
+
+        <Card className="mt-16 flex flex-col items-start gap-5 p-7 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <IconTile icon={HeartHandshake} tone="green" size="lg" />
+            <div>
+              <p className="text-lg font-semibold">The best way to understand it is to try it.</p>
+              <p className="text-muted-foreground">Open both views in two tabs and they update each other.</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/welcome" className={buttonVariants()}>Client app</Link>
+            <Link href="/dashboard" className={buttonVariants({ variant: "outline" })}>Therapist view</Link>
+          </div>
+        </Card>
       </main>
     </SiteShell>
   );
