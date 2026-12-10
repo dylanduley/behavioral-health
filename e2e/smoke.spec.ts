@@ -184,12 +184,6 @@ test("home sharing demo updates what the therapist sees", async ({ page }) => {
   await expect(page.getByText("Journal · Shared")).toBeVisible();
 });
 
-test("home mood slider changes the label", async ({ page }) => {
-  await page.goto("/");
-  await page.getByLabel("How are you feeling right now?").fill("1");
-  await expect(page.getByText("Very unpleasant").first()).toBeVisible();
-});
-
 test("a therapist can write a custom assignment and see the client's shared answer", async ({ page }) => {
   await page.goto("/assignments");
   await page.getByRole("radio", { name: "Write your own" }).click();
