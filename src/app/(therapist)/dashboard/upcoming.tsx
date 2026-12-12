@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MapPin, Video } from "lucide-react";
 import { Section } from "@/components/page-header";
+import { buttonVariants } from "@/components/ui/button";
 import { clients, nextSessionDate } from "@/lib/seed";
 
-/** This week's appointments, soonest first, each with a shortcut to session prep. */
 export function UpcomingSessions() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => setNow(new Date()), []);
@@ -28,7 +28,7 @@ export function UpcomingSessions() {
               <p className="mt-0.5 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
                 {c.nextSession.format === "Video" ? <Video aria-hidden size={14} /> : <MapPin aria-hidden size={14} />} {c.nextSession.format}
               </p>
-              <Link href={`/clients/${c.id}/prep`} aria-describedby={nameId} className="mt-4 inline-flex h-9 items-center justify-center rounded-full border border-border text-sm font-medium hover:bg-muted">
+              <Link href={`/clients/${c.id}/prep`} aria-describedby={nameId} className={`${buttonVariants({ variant: "outline", size: "sm" })} mt-4`}>
                 Prepare
               </Link>
             </li>

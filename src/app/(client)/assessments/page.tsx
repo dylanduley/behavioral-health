@@ -18,7 +18,7 @@ export default function AssessmentsPage() {
       <PageHeader
         back={{ href: "/exercises", label: "Exercises" }}
         title="Check-ups"
-        description="Short questionnaires your therapist may ask for every couple of weeks. About 2 minutes each. They are not a diagnosis."
+        description="Short questionnaires your therapist may ask for every couple of weeks. Each takes about 2 minutes. They track how you are doing; they don't diagnose anything."
       />
       <List>
         {types.map((t) => {

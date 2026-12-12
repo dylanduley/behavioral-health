@@ -26,9 +26,7 @@ export interface Assignment {
   kind: ExerciseKind | "custom";
   due: string;
   status: "assigned" | "in-progress" | "completed";
-  /** Instructions the therapist wrote, for custom assignments. */
   instructions?: string;
-  /** The client's written response to a custom assignment. */
   response?: { text: string; date: string; shared: boolean };
 }
 

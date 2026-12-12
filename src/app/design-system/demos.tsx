@@ -5,7 +5,6 @@ import { Bell, Lock } from "lucide-react";
 import { Segmented, Switch } from "@/components/ui/field";
 import { List, ListRow } from "@/components/ui/list";
 
-/** Live examples of the interactive list controls. */
 export function ListDemo() {
   const [share, setShare] = useState(true);
   const [remind, setRemind] = useState(false);

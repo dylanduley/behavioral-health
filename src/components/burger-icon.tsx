@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/** Three lines that turn into an X when `open`. Motion is switched off for reduced-motion users by the global rule. */
 export function BurgerIcon({ open }: { open: boolean }) {
   const line = "absolute left-0 h-0.5 w-5 rounded-full bg-current transition-[transform,opacity] duration-300 ease-out";
   return (

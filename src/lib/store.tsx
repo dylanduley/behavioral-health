@@ -203,7 +203,6 @@ interface StoreValue {
   addActivity: (title: string, predicted: number) => void;
   completeActivity: (id: string, actual: number) => void;
   assignExercise: (kind: ExerciseKind, title: string, due: string) => void;
-  /** Client answers a therapist-written assignment. */
   respondToAssignment: (id: string, text: string, shared: boolean) => void;
   addAssessment: (type: AssessmentType, answers: number[], score: number) => void;
   saveSafetyPlan: (plan: SafetyPlan) => void;
@@ -236,7 +235,6 @@ interface StoreValue {
   enrollProgramFor: (clientId: string, programId: string) => void;
   leaveProgramFor: (clientId: string) => void;
   assignExerciseFor: (clientId: string, kind: ExerciseKind, title: string, due: string) => void;
-  /** Therapist writes their own assignment (a prompt or a task) for a client. */
   assignCustomFor: (clientId: string, title: string, instructions: string, due: string) => void;
   sendMessageFor: (clientId: string, from: Message["from"], body: string) => void;
   deleteAll: () => void;

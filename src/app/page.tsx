@@ -20,7 +20,6 @@ const h2 = "font-display text-3xl md:text-4xl text-balance";
 
 const photo = (id: string, w = 900) => `https://images.unsplash.com/${id}?fm=jpg&q=75&w=${w}&auto=format&fit=crop`;
 
-/** Tiny, non-interactive glimpses of each app, so the choice shows the product instead of describing it. */
 function ClientPreview() {
   return (
     <div className="flex h-56 flex-col justify-center rounded-2xl bg-[oklch(0.95_0.035_150)] px-5 sm:px-8 dark:bg-[oklch(0.3_0.04_150)]">
@@ -112,7 +111,7 @@ export default function Home() {
             ))}
           </ul>
           <p className="mt-6">
-            <Link href="/case-study" className="inline-flex h-11 items-center gap-2 rounded-full border border-white/60 px-5 font-medium text-white hover:bg-white/10">
+            <Link href="/case-study" className={buttonVariants({ variant: "outline-light" })}>
               Or read the case study <ArrowRight aria-hidden size={16} />
             </Link>
           </p>
@@ -220,8 +219,8 @@ export default function Home() {
               <h2 id="cta-h" className={h2}>See the thinking behind it</h2>
               <p className="mt-3 max-w-md text-lg text-white">The research, the design decisions, the design system, and what I&apos;d test next.</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/case-study" className="inline-flex h-12 items-center rounded-full bg-white px-6 font-medium text-[#27392f] hover:bg-white/90">Read the case study</Link>
-                <Link href="/design-system" className="inline-flex h-12 items-center rounded-full border border-white/70 px-6 font-medium text-white hover:bg-white/10">View the design system</Link>
+                <Link href="/case-study" className={buttonVariants({ variant: "light", size: "lg" })}>Read the case study</Link>
+                <Link href="/design-system" className={buttonVariants({ variant: "outline-light", size: "lg" })}>View the design system</Link>
               </div>
             </div>
             <div aria-hidden className="relative min-h-56 md:min-h-full">

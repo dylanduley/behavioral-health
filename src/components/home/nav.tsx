@@ -32,7 +32,7 @@ export function HomeNav({ current }: { current?: Page }) {
           <Link href="/welcome" className={`${pill} ml-1 bg-white font-medium text-[#27392f] hover:bg-white/90`}>
             Try the demo
           </Link>
-          <ThemeToggle onDark className="ml-1" />
+          <ThemeToggle className="ml-1" />
         </nav>
         <MobileMenu items={links.map(({ href, label, page }) => ({ href, label, current: page === current }))} />
       </div>

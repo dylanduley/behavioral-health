@@ -42,7 +42,7 @@ export default function ProgressPage() {
     <div className="space-y-8">
       <div>
         <h1 className={pageTitle}>Progress</h1>
-        <p className="mt-2 text-[1.0625rem] leading-relaxed text-muted-foreground">How your weeks have been going. Look for patterns, not perfect scores.</p>
+        <p className="mt-2 text-[1.0625rem] leading-relaxed text-muted-foreground">How your weeks have been going. Look for patterns over a few weeks.</p>
       </div>
 
       <WeeklyReview />

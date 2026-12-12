@@ -100,7 +100,6 @@ export function MoodCalendar() {
                       type="button"
                       disabled={future}
                       aria-pressed={isSel}
-                      aria-label={`${longDate(iso)}: ${ci ? moodLabels[ci.mood as Mood] : "no check-in"}`}
                       onClick={() => setSelected(iso)}
                       className={cn(
                         "flex aspect-square w-full flex-col items-center justify-center rounded-xl border text-sm transition-colors disabled:opacity-40",
@@ -110,7 +109,8 @@ export function MoodCalendar() {
                       )}
                       style={ci ? { background: moodColor(ci.mood, 0.82, 0.09) } : undefined}
                     >
-                      <span>{Number(iso.slice(8))}</span>
+                      <span aria-hidden>{Number(iso.slice(8))}</span>
+                      <span className="sr-only">{`${longDate(iso)}: ${ci ? moodLabels[ci.mood as Mood] : "no check-in"}`}</span>
                       {ci && <span aria-hidden className="text-[10px] leading-none opacity-70">{ci.mood}</span>}
                     </button>
                   </td>

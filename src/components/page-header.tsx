@@ -2,13 +2,10 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Small uppercase label, for dates and kickers above a title. */
 export const eyebrow = "text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground";
 
-/** Section heading inside a page (Apple Health style: plain, bold, sentence case). */
 export const sectionLabel = "text-lg font-semibold tracking-tight text-foreground";
 
-/** Page title. One size everywhere. */
 export const pageTitle = "font-display text-[2rem] leading-[1.15] tracking-tight md:text-[2.5rem]";
 
 export function PageHeader({
@@ -41,7 +38,6 @@ export function PageHeader({
   );
 }
 
-/** A titled block of content. Every section on every page uses this spacing. */
 export function Section({
   id,
   title,

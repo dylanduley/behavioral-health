@@ -4,10 +4,7 @@ import { pageTitle } from "@/components/page-header";
 import { IconTile, type Tone } from "@/components/ui/list";
 import { cn } from "@/lib/utils";
 
-/**
- * Layout for every step-by-step flow (onboarding, thought record, questionnaires):
- * close + progress on top, one idea per screen, actions directly under the content.
- */
+/** Shared frame for step-by-step flows: onboarding, thought record, grounding and questionnaires. */
 export function FlowFrame({
   close,
   step,
@@ -17,7 +14,7 @@ export function FlowFrame({
   className,
   fill,
 }: {
-  /** Fill the parent's height: progress and actions stay put, only the content scrolls. */
+  /** Fill the parent height and scroll only the step content. */
   fill?: boolean;
   close?: { href: string; label: string };
   step: number;
@@ -81,7 +78,6 @@ export function FlowIntro({
   );
 }
 
-/** Back + primary action, equal height, primary fills the rest. */
 export function FlowActions({ children }: { children: React.ReactNode }) {
   return <div className="flex gap-3 [&>*:last-child]:flex-1">{children}</div>;
 }

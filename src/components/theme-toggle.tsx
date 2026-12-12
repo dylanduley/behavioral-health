@@ -12,7 +12,8 @@ function isDark() {
   return window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
-export function ThemeToggle({ onDark, className, row }: { onDark?: boolean; className?: string; row?: boolean }) {
+/** Icon button for the green headers, or a full-width row (`row`) for menus. */
+export function ThemeToggle({ className, row }: { className?: string; row?: boolean }) {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
@@ -45,8 +46,7 @@ export function ThemeToggle({ onDark, className, row }: { onDark?: boolean; clas
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       className={cn(
-        "inline-flex size-10 shrink-0 items-center justify-center rounded-full border transition-colors",
-        onDark ? "border-white/30 text-white hover:bg-white/10" : "border-border text-foreground hover:bg-muted",
+        "inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-white/40 text-white transition-colors hover:bg-white/10",
         className,
       )}
     >

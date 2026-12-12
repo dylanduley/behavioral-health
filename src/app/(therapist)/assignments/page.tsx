@@ -98,7 +98,7 @@ export default function AssignmentsPage() {
           )}
           <div>
             <Label htmlFor="due">Due</Label>
-            <input id="due" type="date" className="mt-2 h-12 w-full rounded-2xl border border-border bg-surface px-4 text-base" value={due} onChange={(e) => setDue(e.target.value)} />
+            <TextInput id="due" type="date" value={due} onChange={(e) => setDue(e.target.value)} />
           </div>
           <Button onClick={assign} disabled={!due || (mode === "custom" && (!customTitle.trim() || !instructions.trim()))}>Assign</Button>
           <p role="status" aria-live="polite" className="text-sm text-muted-foreground">{sent}</p>

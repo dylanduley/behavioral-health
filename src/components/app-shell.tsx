@@ -14,20 +14,13 @@ export type NavItem = { href: string; label: string; icon: LucideIcon; match?: s
 export type NavGroup = { label: string; items: NavItem[] };
 
 export interface ShellConfig {
-  /** Where the logo goes: the role's own home page. */
   home: string;
-  /** Short role name shown under the logo, e.g. "Client app". */
   role: string;
   groups: NavGroup[];
   /** Hrefs shown in the phone tab bar (4 or 5). Everything is also in the menu. */
   tabs: string[];
   profile: { href: string; initials: string; name: string; detail: string };
-  /** The other side of the demo. */
   switchTo: { href: string; label: string };
-  /** Optional extra element for the top of the footer, e.g. a crisis line. */
-  footerExtra?: React.ReactNode;
-  /** Optional extra element in the phone top bar, left of the menu button. */
-  mobileExtra?: React.ReactNode;
 }
 
 function useActive() {
@@ -77,7 +70,6 @@ function Footer({ config, onNavigate }: { config: ShellConfig; onNavigate?: () =
   const onProfile = pathname === profile.href;
   return (
     <div className="space-y-1 border-t border-border pt-4">
-      {config.footerExtra && <div className="px-3 pb-2">{config.footerExtra}</div>}
       <Link
         href={profile.href}
         onClick={onNavigate}
@@ -103,16 +95,16 @@ function Footer({ config, onNavigate }: { config: ShellConfig; onNavigate?: () =
   );
 }
 
-function Brand({ config, onDark }: { config: ShellConfig; onDark?: boolean }) {
+function Brand({ config }: { config: ShellConfig }) {
   return (
     <Link href={config.home} className="block leading-none [text-shadow:0_1px_6px_rgb(0_0_0/0.25)]">
       <Wordmark className="text-2xl" />
-      <span className={cn("mt-1 block pl-[1.5rem] text-xs font-medium uppercase tracking-widest", onDark ? "text-white/90" : "text-muted-foreground")}>{config.role}</span>
+      <span className="mt-1 block pl-[1.5rem] text-xs font-medium uppercase tracking-widest text-white/90">{config.role}</span>
     </Link>
   );
 }
 
-function MobileMenu({ config, onDark }: { config: ShellConfig; onDark?: boolean }) {
+function MobileMenu({ config }: { config: ShellConfig }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const pathname = usePathname();
@@ -137,7 +129,7 @@ function MobileMenu({ config, onDark }: { config: ShellConfig; onDark?: boolean 
         aria-controls={id}
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((o) => !o)}
-        className={cn("inline-flex size-10 items-center justify-center rounded-full border transition-colors", onDark ? "border-white/40 text-white hover:bg-white/10" : "border-border bg-surface hover:bg-muted")}
+        className="inline-flex size-10 items-center justify-center rounded-full border border-white/40 text-white transition-colors hover:bg-white/10"
       >
         <BurgerIcon open={open} />
       </button>
@@ -171,26 +163,20 @@ export function AppShell({ config, children }: { config: ShellConfig; children: 
 
   return (
     <>
-      {/* Phone top bar */}
       <header className="texture sticky top-0 z-30 flex h-20 items-center justify-between gap-3 px-5 text-white shadow-[0_1px_0_rgb(0_0_0/0.08)] md:hidden">
-        {/* Extra shade so the logo and labels read clearly over the texture */}
         <span aria-hidden className="pointer-events-none absolute inset-0 -z-[1] bg-[#16301f]/45" />
-        <Brand config={config} onDark />
-        <div className="flex items-center gap-2">
-          {config.mobileExtra}
-          <MobileMenu config={config} onDark />
-        </div>
+        <Brand config={config} />
+        <MobileMenu config={config} />
       </header>
 
-      {/* Desktop: the window never scrolls. The sidebar is fixed and only the content pane scrolls. */}
+      {/* On desktop only the content pane scrolls, so the sidebar can never move. */}
       <div className="md:fixed md:inset-0 md:flex md:overflow-clip">
-        {/* Desktop sidebar, identical in both views */}
         <aside className="hidden w-72 shrink-0 overflow-clip overscroll-none p-4 pr-0 md:block">
           <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-sm">
             <div className="texture flex items-start justify-between gap-3 px-5 py-5 text-white">
               <span aria-hidden className="pointer-events-none absolute inset-0 -z-[1] bg-[#16301f]/45" />
-              <Brand config={config} onDark />
-              <ThemeToggle onDark />
+              <Brand config={config} />
+              <ThemeToggle />
             </div>
             <nav aria-label="Primary" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-5">
               <NavLinks groups={config.groups} />
@@ -206,7 +192,6 @@ export function AppShell({ config, children }: { config: ShellConfig; children: 
         </main>
       </div>
 
-      {/* Phone tab bar */}
       <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
         <ul className="mx-auto flex max-w-xl">
           {tabs.map((item) => {

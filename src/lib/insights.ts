@@ -59,7 +59,7 @@ export interface PrepInput {
   agendaOpen: number;
 }
 
-/** Rule-based prompts for the clinician to consider. These are prompts, not recommendations or diagnoses. */
+/** Rule-based prompts for the clinician to consider. They are prompts only. */
 export function talkingPoints(i: PrepInput): string[] {
   const out: string[] = [];
   if (i.item9) out.push("PHQ-9 item 9 was endorsed. Review risk and the client's safety plan early in the session.");

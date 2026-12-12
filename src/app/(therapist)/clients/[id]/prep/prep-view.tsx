@@ -74,7 +74,7 @@ export function PrepView({ client }: { client: Client }) {
                   <span className={a.covered ? "text-muted-foreground line-through" : ""}>{a.text}</span>
                   {a.live ? (
                     <label className="flex shrink-0 items-center gap-2 text-sm print:hidden">
-                      <input type="checkbox" className="size-4 accent-[var(--primary)]" checked={a.covered} onChange={(e) => setAgendaCovered(a.id, e.target.checked)} />
+                      <input type="checkbox" className="size-5 accent-[var(--primary)]" checked={a.covered} onChange={(e) => setAgendaCovered(a.id, e.target.checked)} />
                       Covered
                     </label>
                   ) : null}
@@ -97,7 +97,7 @@ export function PrepView({ client }: { client: Client }) {
 
       <section aria-labelledby="points">
         <h2 id="points" className={sectionLabel}>Prompts to consider</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Generated from the data above to help you scan quickly. They are prompts, not recommendations, and your clinical judgment comes first.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Generated from the data above to help you scan quickly. They are only prompts. Your clinical judgment comes first.</p>
         <ul className="mt-3 list-disc space-y-1.5 pl-6">
           {points.map((p) => <li key={p}>{p}</li>)}
         </ul>

@@ -14,7 +14,6 @@ const tones: Record<Tone, string> = {
   neutral: "bg-muted text-muted-foreground",
 };
 
-/** Rounded square with an icon, used as the leading element of rows and cards. */
 export function IconTile({ icon: Icon, tone = "green", size = "md", className }: { icon: LucideIcon; tone?: Tone; size?: "sm" | "md" | "lg"; className?: string }) {
   const s = { sm: "size-8 rounded-[0.6rem]", md: "size-10 rounded-xl", lg: "size-14 rounded-2xl" }[size];
   const px = { sm: 16, md: 20, lg: 26 }[size];
@@ -25,7 +24,6 @@ export function IconTile({ icon: Icon, tone = "green", size = "md", className }:
   );
 }
 
-/** Inset grouped list: one card, rows separated by hairlines. */
 export function List({ className, children, label }: { className?: string; children: React.ReactNode; label?: string }) {
   return (
     <ul aria-label={label} className={cn("divide-y divide-border overflow-hidden rounded-card border border-border bg-surface", className)}>
@@ -49,7 +47,6 @@ export function ListRow({
   tone?: Tone;
   title: React.ReactNode;
   description?: React.ReactNode;
-  /** Small text on the right, before the chevron. */
   meta?: React.ReactNode;
   /** Replaces the chevron, e.g. a switch or a button. */
   trailing?: React.ReactNode;

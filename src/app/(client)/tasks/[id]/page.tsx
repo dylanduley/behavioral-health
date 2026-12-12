@@ -13,7 +13,6 @@ import { useToast } from "@/components/toast";
 import { useStore } from "@/lib/store";
 import { shortDate } from "@/lib/utils";
 
-/** A therapist-written assignment: read the instructions, write a response, choose whether to share it. */
 export default function TaskPage() {
   const { id } = useParams<{ id: string }>();
   const { state, ready, respondToAssignment } = useStore();

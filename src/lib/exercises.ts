@@ -53,7 +53,7 @@ export const exercises: Exercise[] = [
   {
     kind: "breathing",
     title: "Paced breathing",
-    blurb: "A guided rhythm to settle your body when things feel loud.",
+    blurb: "A guided rhythm to slow your breathing and settle your body.",
     minutes: 3,
     href: "/exercises/breathing",
     category: "Calm down",

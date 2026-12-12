@@ -12,6 +12,8 @@ const buttonVariants = cva(
         danger: "bg-danger text-white hover:opacity-90",
         ghost: "hover:bg-muted",
         outline: "border border-border bg-surface text-foreground hover:bg-muted",
+        light: "bg-white text-[#27392f] hover:bg-white/90",
+        "outline-light": "border border-white/60 text-white hover:bg-white/10",
       },
       size: {
         md: "h-11 px-5 text-base",

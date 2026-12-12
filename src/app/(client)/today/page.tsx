@@ -49,8 +49,8 @@ export default function TodayPage() {
           <p className={eyebrow}>{ready ? shortDate(today) : "\u00a0"}</p>
           <h1 className={`${pageTitle} mt-1.5`}>Hi, {me.name.split(" ")[0]}</h1>
         </div>
-        <Link href="/profile" aria-label="Profile and sharing" className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-base font-semibold text-primary ring-1 ring-border md:hidden">
-          {me.initials}
+        <Link href="/profile" className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-base font-semibold text-primary ring-1 ring-border md:hidden">
+          {me.initials}<span className="sr-only">, profile and sharing</span>
         </Link>
       </header>
 

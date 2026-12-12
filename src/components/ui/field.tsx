@@ -92,7 +92,6 @@ export function Switch({
   );
 }
 
-/** iOS-style segmented control. */
 export function Segmented<T extends string | number>({
   label,
   value,

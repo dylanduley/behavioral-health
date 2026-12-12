@@ -110,7 +110,7 @@ export default function ThoughtRecordPage() {
         {step === 2 && (
           <fieldset>
             <legend className="text-[1.0625rem] text-muted-foreground">Does your thought fit any of these thinking traps?</legend>
-            <p className="mt-1 text-sm text-muted-foreground">Everyone falls into these. Pick any that seem to fit, or skip this step. They are common patterns, not a diagnosis.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Everyone falls into these sometimes. Pick any that seem to fit, or skip this step.</p>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
               {distortions.map((d) => {
                 const on = traps.includes(d.id);

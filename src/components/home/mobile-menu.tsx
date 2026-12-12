@@ -10,7 +10,6 @@ import { Wordmark } from "@/components/wordmark";
 
 type Item = { href: string; label: string; current: boolean };
 
-/** Phone menu for the marketing pages: a full-screen green sheet. */
 export function MobileMenu({ items }: { items: Item[] }) {
   const [open, setOpen] = useState(false);
   const id = useId();

@@ -6,7 +6,7 @@ import { ArrowUp } from "lucide-react";
 export function ScrollToTop() {
   const [visible, setVisible] = useState(false);
 
-  // Works for the window and for the app's own scrolling content pane (#main).
+  // The app views scroll #main on desktop, not the window.
   useEffect(() => {
     const onScroll = (e: Event) => {
       const t = e.target;

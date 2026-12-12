@@ -44,7 +44,7 @@ export function AssessmentFlow({ type }: { type: AssessmentType }) {
         <Card role="status" className="space-y-3">
           <p className="text-sm text-muted-foreground">{q.name} complete</p>
           <h1 className="font-display text-3xl md:text-4xl">{score} out of {q.max}</h1>
-          <p>This is in the <strong>{q.band(score).toLowerCase()}</strong> range. A questionnaire is a snapshot, not a diagnosis. Your therapist can help you make sense of it.</p>
+          <p>This is in the <strong>{q.band(score).toLowerCase()}</strong> range. A questionnaire is only a snapshot and can&apos;t diagnose anything. Your therapist can help you make sense of it.</p>
           <p className="text-sm text-muted-foreground">{shared ? "Shared with your therapist." : "Only you can see this result."}</p>
           <Link href="/assessments" className="inline-block font-medium text-primary hover:underline">Back to check-ups</Link>
         </Card>

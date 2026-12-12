@@ -13,7 +13,6 @@ const leaf = (s: number, color = "#ffffff") => (
 
 const card = { display: "flex", flexDirection: "column", background: "#f8f7f1", borderRadius: 24, boxShadow: "0 20px 40px rgba(0,0,0,0.18)" } as const;
 
-/** Social preview: the green hero, the headline, and the same two product glimpses as the home page. */
 export default function Image() {
   const rows = [
     ["SP", "Sam Patel", "Worsening", "#b23a2b"],

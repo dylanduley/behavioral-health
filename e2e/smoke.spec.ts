@@ -10,8 +10,8 @@ test("landing page offers both roles", async ({ page }) => {
 test("client can log a check-in", async ({ page }) => {
   await page.goto("/today");
   await expect(page.getByRole("heading", { name: /How are you feeling right now/ })).toBeVisible();
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByRole("button", { name: "Save check-in" }).click();
   await expect(page.getByText("Checked in today")).toBeVisible();
 });
@@ -19,17 +19,17 @@ test("client can log a check-in", async ({ page }) => {
 test("a shared thought record shows up for the therapist", async ({ page }) => {
   await page.goto("/exercises/thought-record");
   await page.getByLabel(/What happened/).fill("Team meeting");
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByLabel(/What went through your mind/).fill("I sounded unprepared");
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByRole("button", { name: /Mind reading/ }).click();
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByLabel(/What facts support/).fill("I paused twice");
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByLabel(/What facts do not fit/).fill("My manager nodded and asked a follow-up");
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByLabel(/more balanced way/).fill("I was a little nervous but clear");
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByRole("heading", { name: "Thought record saved" })).toBeVisible();
 
@@ -51,11 +51,11 @@ test("endorsing PHQ-9 item 9 gives a caring response and alerts the therapist", 
     await page.getByLabel(i === 8 ? "Several days" : "Not at all", { exact: true }).check();
     await page.getByRole("button", { name: i === 8 ? "See my result" : "Next" }).click();
   }
-  await expect(page.getByRole("alert")).toContainText("Thank you for answering honestly");
+  await expect(page.getByRole("alert").filter({ hasText: "Thank you for answering honestly" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Open my safety plan" })).toBeVisible();
 
   await page.goto("/dashboard");
-  await expect(page.getByRole("alert")).toContainText("item 9");
+  await expect(page.getByRole("alert").filter({ hasText: "item 9" })).toBeVisible();
 });
 
 test("therapist can assign work that appears for the client", async ({ page }) => {

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// iOS needs a PNG for the home-screen icon. Same mark as public/icon.svg.
+// iOS needs a PNG home-screen icon. Same mark as public/icon.svg.
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 

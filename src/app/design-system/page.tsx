@@ -15,12 +15,12 @@ import { ListDemo } from "./demos";
 export const metadata = { title: "Design system" };
 
 const colors = [
-  ["background", "bg-background", "Page canvas. Warm off-white, never pure white."],
+  ["background", "bg-background", "Page background. A warm off-white."],
   ["surface", "bg-surface", "Cards and inputs."],
   ["muted", "bg-muted", "Quiet fills and hover."],
   ["accent", "bg-accent", "Selected and calm highlights."],
   ["primary", "bg-primary", "Teal. Actions and progress."],
-  ["warm", "bg-warm", "Gentle emphasis, for example a quiet-client note."],
+  ["warm", "bg-warm", "Soft highlight, for example the quiet-client note."],
   ["danger", "bg-danger", "Safety and worsening only. Always paired with an icon and words."],
 ] as const;
 
@@ -84,7 +84,7 @@ export default function DesignSystemPage() {
 
       <section aria-labelledby="layout">
         <h2 id="layout" className="font-display text-2xl">Page layout</h2>
-        <p className="mt-1 text-muted-foreground">Every screen is built from the same three parts, so titles, sections and spacing never drift.</p>
+        <p className="mt-1 text-muted-foreground">Every screen uses the same three parts, so titles, sections and spacing stay consistent.</p>
         <Card className="mt-4 space-y-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">PageHeader</p>
@@ -161,12 +161,12 @@ export default function DesignSystemPage() {
       <section aria-labelledby="principles">
         <h2 id="principles" className="font-display text-2xl">Principles in practice</h2>
         <Card className="mt-4"><ul className="list-disc space-y-1.5 pl-6">
-          <li>Warm, never clinical-cold. Alerts use plain sentences, not red banners shouting.</li>
-          <li>Forgiving by default: streaks are shown as &ldquo;3 of 7 days&rdquo;, and missing a day is named as okay.</li>
-          <li>Privacy is visible: every shared thing says who can see it, and every change is logged.</li>
-          <li>One main action per screen on a phone. Two columns on desktop, without changing the phone order.</li>
-          <li>Motion only fades. Nothing slides, bounces or lifts on hover, and it all turns off for reduced-motion users.</li>
-          <li>Crisis help lives where people look for it in a hard moment (Today, the safety plan, Profile), not in the navigation.</li>
+          <li>Warm in tone. Alerts are plain sentences with an icon, without loud red banners.</li>
+          <li>Streaks read &ldquo;3 of 7 days&rdquo; and say that missing a day is okay.</li>
+          <li>Anything shared says who can see it, and every sharing change is logged.</li>
+          <li>One main action per screen on a phone. Desktop adds a second column but keeps the same order.</li>
+          <li>Motion is limited to short fades, and it turns off for people who prefer reduced motion.</li>
+          <li>Crisis help sits where people look in a hard moment: Today, the safety plan and Profile.</li>
         </ul></Card>
       </section>
     </main>

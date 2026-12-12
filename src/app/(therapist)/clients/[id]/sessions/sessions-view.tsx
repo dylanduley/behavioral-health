@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Chip, Label, Select, Textarea } from "@/components/ui/field";
+import { Chip, Label, Select, TextInput, Textarea } from "@/components/ui/field";
 import type { SessionFormat } from "@/lib/domain";
 import { interventionOptions } from "@/lib/sessions";
 import type { Client } from "@/lib/seed";
@@ -45,7 +45,7 @@ export function SessionsView({ client }: { client: Client }) {
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             <div>
               <Label htmlFor="sd">Date</Label>
-              <input id="sd" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="mt-2 h-12 w-full rounded-2xl border border-border bg-surface px-4" />
+              <TextInput id="sd" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
             </div>
             <div>
               <Label htmlFor="sf">Format</Label>

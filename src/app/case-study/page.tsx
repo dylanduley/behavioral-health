@@ -16,7 +16,7 @@ export const metadata = {
 const h2 = "font-display text-3xl tracking-tight";
 
 const facts = [
-  ["What it is", "A concept app, not a real product"],
+  ["What it is", "A concept project"],
   ["My role", "Product design and front-end build, solo"],
   ["Platforms", "Phone and desktop web"],
   ["Data", "Made-up sample clients"],
@@ -67,7 +67,7 @@ const details = [
   "Streaks show “5 of 7 days” and say that missing a day is okay, instead of resetting to zero.",
   "Thinking traps like “mind reading” are explained in everyday words, and choosing one is optional.",
   "Therapists can write their own assignment, and the client decides whether to share their answer.",
-  "Crisis help sits where people look in a hard moment (Today, the safety plan, Profile), not in the main menu.",
+  "Crisis help sits where people look in a hard moment: Today, the safety plan and Profile.",
   "Both apps use the same layout, so switching between the client and therapist views feels familiar.",
 ];
 
