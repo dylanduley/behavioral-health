@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteShell } from "@/components/home/site-shell";
+import { docSectionTitle, PageIntro } from "@/components/home/page-intro";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MoodBlob } from "@/components/mood-blob";
@@ -35,16 +36,25 @@ const outcomes = [
 export default function DesignSystemPage() {
   return (
     <SiteShell current="design-system">
-    <main className="mx-auto max-w-4xl space-y-12 px-6 py-12">
-      <header>
-        <h1 className="font-display text-4xl">Design system</h1>
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          A small, calm set of tokens and components, inspired by Apple Health&apos;s grouped lists and BetterHelp&apos;s plain, reassuring tone. Every color works in light, dark and high-contrast modes. Status is never shown by color alone. Touch targets are at least 36px, and primary actions are 44px or more.
+    <main id="main" className="mx-auto max-w-4xl space-y-16 px-6 py-12 md:py-16">
+      <PageIntro
+        eyebrow="Design system"
+        title="The building blocks behind Steady"
+        facts={[
+          ["Colors", "7 tokens"],
+          ["Type", "Fraunces and Public Sans"],
+          ["Themes", "Light, dark, high contrast"],
+          ["Motion", "Short fades only"],
+        ]}
+      >
+        <p>
+          A small set of colors and components used across both apps. The grouped lists take after Apple Health, and the plain, reassuring tone after BetterHelp. Every color works in
+          light, dark and high-contrast modes, status is never shown by color alone, and primary buttons are at least 44px tall.
         </p>
-      </header>
+      </PageIntro>
 
       <section aria-labelledby="color">
-        <h2 id="color" className="font-display text-2xl">Color</h2>
+        <h2 id="color" className={docSectionTitle}>Color</h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {colors.map(([name, cls, use]) => (
             <li key={name}>
@@ -61,7 +71,7 @@ export default function DesignSystemPage() {
       </section>
 
       <section aria-labelledby="type">
-        <h2 id="type" className="font-display text-2xl">Type</h2>
+        <h2 id="type" className={docSectionTitle}>Type</h2>
         <Card className="mt-4 space-y-3">
           <p className="text-3xl"><Wordmark /></p>
           <p className="font-display text-4xl">Fraunces for headings</p>
@@ -71,7 +81,7 @@ export default function DesignSystemPage() {
       </section>
 
       <section aria-labelledby="buttons">
-        <h2 id="buttons" className="font-display text-2xl">Buttons</h2>
+        <h2 id="buttons" className={docSectionTitle}>Buttons</h2>
         <Card className="mt-4 flex flex-wrap items-center gap-3">
           <Button>Primary</Button>
           <Button variant="soft">Soft</Button>
@@ -83,7 +93,7 @@ export default function DesignSystemPage() {
       </section>
 
       <section aria-labelledby="layout">
-        <h2 id="layout" className="font-display text-2xl">Page layout</h2>
+        <h2 id="layout" className={docSectionTitle}>Page layout</h2>
         <p className="mt-1 text-muted-foreground">Every screen uses the same three parts, so titles, sections and spacing stay consistent.</p>
         <Card className="mt-4 space-y-6">
           <div>
@@ -103,13 +113,13 @@ export default function DesignSystemPage() {
       </section>
 
       <section aria-labelledby="lists">
-        <h2 id="lists" className="font-display text-2xl">Grouped lists</h2>
+        <h2 id="lists" className={docSectionTitle}>Grouped lists</h2>
         <p className="mt-1 text-muted-foreground">Settings, exercises, check-ups and quick actions are rows in one rounded card, separated by hairlines. Try the controls.</p>
         <div className="mt-4"><ListDemo /></div>
       </section>
 
       <section aria-labelledby="tiles">
-        <h2 id="tiles" className="font-display text-2xl">Icon tiles</h2>
+        <h2 id="tiles" className={docSectionTitle}>Icon tiles</h2>
         <p className="mt-1 text-muted-foreground">Soft tinted squares. Each exercise keeps one icon and color everywhere it appears.</p>
         <Card className="mt-4 space-y-5">
           <div className="flex flex-wrap gap-3">
@@ -126,7 +136,7 @@ export default function DesignSystemPage() {
       </section>
 
       <section aria-labelledby="flows">
-        <h2 id="flows" className="font-display text-2xl">Step-by-step flows</h2>
+        <h2 id="flows" className={docSectionTitle}>Step-by-step flows</h2>
         <p className="mt-1 text-muted-foreground">Onboarding, thought records, grounding and questionnaires share one frame: close on the left, segmented progress, one idea per screen, and Back and Continue at equal height.</p>
         <Card className="mt-4">
           <div className="flex items-center gap-4">
@@ -141,7 +151,7 @@ export default function DesignSystemPage() {
       </section>
 
       <section aria-labelledby="mood">
-        <h2 id="mood" className="font-display text-2xl">Mood blob</h2>
+        <h2 id="mood" className={docSectionTitle}>Mood blob</h2>
         <p className="mt-1 text-muted-foreground">Shape and color respond to the rating. The words always appear next to it.</p>
         <Card className="mt-4 grid grid-cols-4 items-end justify-items-center gap-3 sm:grid-cols-7">
           {[1, 2, 3, 4, 5, 6, 7].map((m) => <MoodBlob key={m} mood={m} size={72} />)}
@@ -149,7 +159,7 @@ export default function DesignSystemPage() {
       </section>
 
       <section aria-labelledby="status">
-        <h2 id="status" className="font-display text-2xl">Outcome status</h2>
+        <h2 id="status" className={docSectionTitle}>Outcome status</h2>
         <p className="mt-1 text-muted-foreground">Plain labels with an icon. For these questionnaires a lower score is better, so improvement shows a down arrow.</p>
         <Card className="mt-4">
           <ul className="flex flex-wrap gap-x-6 gap-y-3">
@@ -159,7 +169,7 @@ export default function DesignSystemPage() {
       </section>
 
       <section aria-labelledby="principles">
-        <h2 id="principles" className="font-display text-2xl">Principles in practice</h2>
+        <h2 id="principles" className={docSectionTitle}>Principles in practice</h2>
         <Card className="mt-4"><ul className="list-disc space-y-1.5 pl-6">
           <li>Warm in tone. Alerts are plain sentences with an icon, without loud red banners.</li>
           <li>Streaks read &ldquo;3 of 7 days&rdquo; and say that missing a day is okay.</li>

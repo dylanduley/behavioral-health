@@ -120,7 +120,7 @@ export default function Home() {
             Already know your way around? <Link href="/today" className="underline underline-offset-4">Skip to the client app</Link>
           </p>
         </section>
-        <svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden focusable="false" className="mt-10 block h-16 w-full md:h-24">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden focusable="false" className="wave-edge mt-10 block h-16 w-full md:h-24">
           <path d="M0 48C260 8 520 86 800 52S1240 10 1440 44V90H0Z" fill="var(--wave)" />
           <path d="M0 62C300 34 560 90 860 64S1260 40 1440 62V90H0Z" fill="var(--background)" />
         </svg>

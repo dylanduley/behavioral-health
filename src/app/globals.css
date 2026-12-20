@@ -165,6 +165,14 @@ body {
     background-position: center;
     filter: var(--texture-filter);
   }
+  /* When a wave closes the block, keep the dark base and photo off its bottom edge. Otherwise they
+     show through the last, partly covered pixel row as a thin line under the wave. */
+  .texture:has(> .wave-edge) {
+    background-color: transparent;
+  }
+  .texture:has(> .wave-edge)::before {
+    bottom: 4px;
+  }
 }
 
 .paper {

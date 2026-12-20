@@ -6,8 +6,8 @@ const paths = {
 export function Wave({ fills, variant = 1, bg }: { fills: readonly [string, string]; variant?: 1 | 2; bg?: string }) {
   const [back, front] = paths[variant];
   return (
-    <div aria-hidden style={bg ? { backgroundColor: bg } : undefined}>
-      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false" className="-mb-px block h-14 w-full md:h-20">
+    <div aria-hidden className="wave-edge" style={bg ? { backgroundColor: bg } : undefined}>
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false" className="block h-14 w-full md:h-20">
         <path d={back} fill={fills[0]} />
         <path d={front} fill={fills[1]} />
       </svg>

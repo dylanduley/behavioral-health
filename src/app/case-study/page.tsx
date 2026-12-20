@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ClipboardList, HeartHandshake, MessageSquareText, ShieldCheck, Smile, Users } from "lucide-react";
 import { SiteShell } from "@/components/home/site-shell";
+import { docSectionTitle, PageIntro } from "@/components/home/page-intro";
 import { DashboardFrame } from "@/components/home/dashboard-frame";
 import { SharingDemo } from "@/components/home/sharing-demo";
 import { MoodBlob } from "@/components/mood-blob";
@@ -13,7 +14,7 @@ export const metadata = {
   description: "How I designed Steady, a concept app that helps therapy clients practice between sessions and helps their therapists prepare.",
 };
 
-const h2 = "font-display text-3xl tracking-tight";
+const h2 = docSectionTitle;
 
 const facts = [
   ["What it is", "A concept project"],
@@ -82,26 +83,22 @@ export default function CaseStudy() {
   return (
     <SiteShell current="case-study">
       <main id="main" className="mx-auto max-w-4xl px-6 py-12 md:py-16">
-        <header>
-          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">Case study</p>
-          <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight md:text-5xl">Steady: a therapy companion for clients and their therapists</h1>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+        <PageIntro
+          eyebrow="Case study"
+          title="Steady: a therapy companion for clients and their therapists"
+          facts={facts}
+          actions={
+            <>
+              <Link href="/welcome" className={buttonVariants()}>Try the client app <ArrowRight aria-hidden size={16} /></Link>
+              <Link href="/dashboard" className={buttonVariants({ variant: "outline" })}>Open the therapist view</Link>
+            </>
+          }
+        >
+          <p>
             Steady helps people practice what they learn in therapy during the week, and helps their therapist see how that week went before the next session. I designed and built
             both sides: an app for clients and a dashboard for therapists.
           </p>
-          <dl className="mt-8 grid gap-px overflow-hidden rounded-card border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-            {facts.map(([k, v]) => (
-              <div key={k} className="bg-surface px-5 py-4">
-                <dt className="text-sm text-muted-foreground">{k}</dt>
-                <dd className="mt-1 font-medium">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/welcome" className={buttonVariants()}>Try the client app <ArrowRight aria-hidden size={16} /></Link>
-            <Link href="/dashboard" className={buttonVariants({ variant: "outline" })}>Open the therapist view</Link>
-          </div>
-        </header>
+        </PageIntro>
 
         <section className="mt-16" aria-labelledby="problem">
           <h2 id="problem" className={h2}>The problem</h2>
